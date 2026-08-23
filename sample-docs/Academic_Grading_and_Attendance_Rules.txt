@@ -1,0 +1,25 @@
+# Apex Institute of Technology - Academic Regulations, Grading System & Attendance Policy
+
+## 1. Attendance Regulations & Mandatory Thresholds
+- Minimum Mandatory Attendance: Students must maintain at least 75% attendance in lectures, tutorials, and laboratory sessions for each registered course to be eligible to write the end-semester final examination.
+- Medical Exemption / Condonation: Attendance between 65% and 74.9% may be condoned by the Dean of Academic Affairs upon submission of certified medical documentation within 5 working days of recovery.
+- Disbarment: Attendance below 65% results in immediate academic disbarment ("F-Grade / Incomplete") requiring the student to re-register and repeat the course in a subsequent semester.
+
+## 2. Grading System and Quality Points
+- Grade A+ (Outstanding): 10.0 grade points (Marks: 90% - 100%)
+- Grade A (Excellent): 9.0 grade points (Marks: 80% - 89%)
+- Grade B (Good): 8.0 grade points (Marks: 70% - 79%)
+- Grade C (Satisfactory): 7.0 grade points (Marks: 60% - 69%)
+- Grade D (Pass): 6.0 grade points (Marks: 50% - 59%)
+- Grade F (Fail): 0.0 grade points (Marks: Below 50%)
+- Grade I (Incomplete): Temporary placeholder requiring coursework completion within 30 days.
+
+## 3. Academic Probation and Dean's List
+- Dean's List: Semester GPA of 9.0 or higher with zero course backlogs and minimum 15 credits registered.
+- Academic Warning: Semester GPA below 6.0 triggers an official warning and mandatory meeting with the academic advisor.
+- Academic Probation: Two consecutive semesters with CGPA below 5.5 places the student on probation with course load restricted to 12 credit hours.
+
+## 4. Academic Integrity, Plagiarism & Code of Conduct
+- Plagiarism Threshold: Submissions with greater than 15% similarity index (excluding bibliography) are rejected.
+- Penalties for Cheating: Zero marks on the assignment/exam for the first offense; suspension for one academic year for a second offense.
+- Make-up Examinations: Permitted only for documented emergencies approved by the Controller of Examinations.

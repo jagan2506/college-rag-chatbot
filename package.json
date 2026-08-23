@@ -1,0 +1,15 @@
+﻿{
+  "name": "college-rag-chatbot",
+  "version": "1.0.0",
+  "description": "Full-Stack RAG-Based College Campus Chatbot with Grounded Citations & Admin Document Management",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "start:backend": "cd backend && npm start",
+    "test:backend": "cd backend && npm test"
+  },
+  "keywords": ["rag", "chatbot", "college", "embeddings", "vector-database", "gemini", "openai", "react", "nodejs"],
+  "author": "JAGANRAJ",
+  "license": "MIT"
+}
