@@ -12,6 +12,7 @@ import adminRoutes from './routes/adminRoutes.js';
 import { parseDocument } from './utils/parsers.js';
 import { splitIntoChunks } from './services/chunking.js';
 import { generateEmbeddingsBatch } from './services/embeddings.js';
+import { connectMongoDB } from './config/mongo.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -131,5 +132,6 @@ app.listen(PORT, async () => {
   console.log(`📚 Environment: ${process.env.NODE_ENV || 'development'}`);
   console.log(`🔑 Default Admin: ${config.defaultAdmin.email} | Password: ${config.defaultAdmin.password}`);
   console.log(`=================================================`);
+  await connectMongoDB();
   await autoSeedSampleDocuments();
 });
