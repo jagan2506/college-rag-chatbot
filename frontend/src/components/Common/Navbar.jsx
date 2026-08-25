@@ -1,9 +1,9 @@
-﻿import React from 'react';
+import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useChat } from '../../context/ChatContext';
 import { ShieldCheck, MessageSquare, LogOut, FileText, Menu, Sparkles } from 'lucide-react';
 
-export function Navbar({ activeView, setActiveView, toggleSidebar }) {
+export function Navbar({ activeView, setActiveView, toggleSidebar, onGoLanding }) {
   const { user, isAdmin, logout } = useAuth();
   const { documents } = useChat();
 
@@ -18,6 +18,17 @@ export function Navbar({ activeView, setActiveView, toggleSidebar }) {
         >
           <Menu size={18} />
         </button>
+        {onGoLanding && (
+          <button
+            className="nav-btn"
+            onClick={onGoLanding}
+            title="Return to Landing Page"
+            style={{ fontSize: '0.78rem' }}
+          >
+            <Sparkles size={14} className="text-cyan-400" />
+            <span>Landing Page</span>
+          </button>
+        )}
         <div>
           <h2 className="view-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {activeView === 'chat' ? 'Campus Knowledge Assistant' : 'Admin Document Management'}

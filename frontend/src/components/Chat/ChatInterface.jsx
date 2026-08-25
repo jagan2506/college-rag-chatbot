@@ -1,4 +1,4 @@
-﻿import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { useChat } from '../../context/ChatContext';
 import { MessageItem } from './MessageItem';
 import { MessageInput } from './MessageInput';

@@ -1,4 +1,4 @@
-﻿import { generateEmbedding } from './embeddings.js';
+import { generateEmbedding } from './embeddings.js';
 import { vectorDb } from './vectorDb.js';
 import { config } from '../config/env.js';
 

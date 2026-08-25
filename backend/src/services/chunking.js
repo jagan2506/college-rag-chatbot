@@ -1,4 +1,4 @@
-﻿import { config } from '../config/env.js';
+import { config } from '../config/env.js';
 
 /**
  * Approximate token count helper (~4 chars = 1 token)

@@ -1,16 +1,30 @@
-﻿import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { GraduationCap, ShieldCheck, Mail, Lock, User, AlertCircle, X, Sparkles } from 'lucide-react';
+import { GraduationCap, ShieldCheck, Mail, Lock, User, AlertCircle, X, Sparkles, ArrowRight, Check } from 'lucide-react';
 
-export function AuthModal({ isOpen, onClose }) {
+export function AuthModal({ isOpen, onClose, defaultRole = 'student' }) {
   const { login, signup } = useAuth();
   const [tab, setTab] = useState('login'); // 'login' | 'signup'
-  const [role, setRole] = useState('student'); // 'student' | 'admin'
+  const [role, setRole] = useState(defaultRole); // 'student' | 'admin'
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (defaultRole) {
+      setRole(defaultRole);
+      if (defaultRole === 'admin') {
+        setEmail('admin@apex.edu');
+        setPassword('Admin@123456');
+        setTab('login');
+      } else {
+        setEmail('');
+        setPassword('');
+      }
+    }
+  }, [defaultRole, isOpen]);
 
   if (!isOpen) return null;
 
@@ -27,14 +41,16 @@ export function AuthModal({ isOpen, onClose }) {
       }
       onClose();
     } catch (err) {
-      setError(err.message || 'Authentication failed. Please check credentials.');
+      setError(err.message || 'Authentication failed. Please check your credentials.');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleQuickDemo = (demoRole) => {
-    if (demoRole === 'admin') {
+  const handleQuickDemo = (targetRole) => {
+    setError(null);
+    setRole(targetRole);
+    if (targetRole === 'admin') {
       setEmail('admin@apex.edu');
       setPassword('Admin@123456');
       setTab('login');
@@ -42,127 +58,156 @@ export function AuthModal({ isOpen, onClose }) {
       setName('Alex Rivera');
       setEmail(`student_${Math.floor(Math.random() * 9000 + 1000)}@apex.edu`);
       setPassword('Student@123');
-      setRole('student');
       setTab('signup');
     }
   };
 
   return (
     <div className="modal-backdrop">
-      <div className="modal-card">
-        <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div className="brand-icon" style={{ width: '32px', height: '32px' }}>
-              <GraduationCap size={18} />
+      <div className="modal-card max-w-md w-full">
+        
+        {/* Header */}
+        <div className="modal-header pb-4 border-b border-white/[0.08] flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className={`brand-icon w-10 h-10 rounded-xl flex items-center justify-center ${role === 'admin' ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30'}`}>
+              {role === 'admin' ? <ShieldCheck size={20} /> : <GraduationCap size={20} />}
             </div>
-            <h3 style={{ fontSize: '1.2rem' }}>
-              {tab === 'login' ? 'Sign In to Campus AI' : 'Create Student Account'}
-            </h3>
+            <div>
+              <h3 className="text-lg font-bold text-white leading-tight">
+                {role === 'admin' ? 'Administrator Login' : (tab === 'login' ? 'Student Sign In' : 'Create Student Account')}
+              </h3>
+              <p className="text-xs text-slate-400">
+                {role === 'admin' ? 'Campus Knowledge & Vector Management' : 'Ask questions with verified citations'}
+              </p>
+            </div>
           </div>
           {onClose && (
-            <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}>
-              <X size={20} />
+            <button 
+              onClick={onClose} 
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
+            >
+              <X size={18} />
             </button>
           )}
         </div>
 
-        <div className="auth-tabs">
-          <button
-            type="button"
-            className={`auth-tab ${tab === 'login' ? 'active' : ''}`}
-            onClick={() => { setTab('login'); setError(null); }}
-          >
-            Sign In
-          </button>
-          <button
-            type="button"
-            className={`auth-tab ${tab === 'signup' ? 'active' : ''}`}
-            onClick={() => { setTab('signup'); setError(null); }}
-          >
-            Register
-          </button>
+        {/* Role Selector Tabs (Student vs Admin) */}
+        <div className="pt-4 pb-2">
+          <div className="grid grid-cols-2 gap-2 p-1 bg-white/[0.03] border border-white/[0.08] rounded-xl">
+            <button
+              type="button"
+              className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
+                role === 'student'
+                  ? 'bg-gradient-to-r from-cyan-600 to-indigo-600 text-white shadow-md'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+              }`}
+              onClick={() => {
+                setRole('student');
+                setError(null);
+                if (email === 'admin@apex.edu') {
+                  setEmail('');
+                  setPassword('');
+                }
+              }}
+            >
+              <GraduationCap size={15} />
+              <span>Student Portal</span>
+            </button>
+
+            <button
+              type="button"
+              className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
+                role === 'admin'
+                  ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+              }`}
+              onClick={() => {
+                setRole('admin');
+                setTab('login');
+                setEmail('admin@apex.edu');
+                setPassword('Admin@123456');
+                setError(null);
+              }}
+            >
+              <ShieldCheck size={15} />
+              <span>Admin Portal</span>
+            </button>
+          </div>
         </div>
 
+        {/* Mode Switch (Sign In vs Register - shown only for Student) */}
+        {role === 'student' && (
+          <div className="auth-tabs my-3">
+            <button
+              type="button"
+              className={`auth-tab ${tab === 'login' ? 'active' : ''}`}
+              onClick={() => { setTab('login'); setError(null); }}
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              className={`auth-tab ${tab === 'signup' ? 'active' : ''}`}
+              onClick={() => { setTab('signup'); setError(null); }}
+            >
+              Create Account
+            </button>
+          </div>
+        )}
+
         {error && (
-          <div style={{
-            background: 'rgba(244, 63, 94, 0.15)',
-            border: '1px solid rgba(244, 63, 94, 0.3)',
-            borderRadius: '8px',
-            padding: '10px 14px',
-            color: '#fb7185',
-            fontSize: '0.85rem',
-            marginBottom: '16px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
-            <AlertCircle size={16} />
+          <div className="my-3 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+            <AlertCircle size={16} className="shrink-0 text-rose-400" />
             <span>{error}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit}>
-          {tab === 'signup' && (
-            <>
-              <div className="form-group">
-                <label className="form-label">Full Name</label>
-                <div style={{ position: 'relative' }}>
-                  <input
-                    type="text"
-                    required
-                    className="form-input"
-                    placeholder="e.g. Alex Rivera"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    style={{ paddingLeft: '38px' }}
-                  />
-                  <User size={16} style={{ position: 'absolute', left: '12px', top: '12px', color: '#64748b' }} />
-                </div>
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="space-y-3 mt-3">
+          {tab === 'signup' && role === 'student' && (
+            <div className="form-group">
+              <label className="form-label text-xs">Full Name</label>
+              <div className="relative">
+                <input
+                  type="text"
+                  required
+                  className="form-input"
+                  placeholder="e.g. Alex Rivera"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  style={{ paddingLeft: '38px' }}
+                />
+                <User size={16} className="absolute left-3 top-3 text-slate-400" />
               </div>
-
-              <div className="form-group">
-                <label className="form-label">Account Role</label>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-                  <button
-                    type="button"
-                    className={`nav-btn ${role === 'student' ? 'primary' : ''}`}
-                    onClick={() => setRole('student')}
-                    style={{ justifyContent: 'center', padding: '10px' }}
-                  >
-                    <GraduationCap size={16} /> Student
-                  </button>
-                  <button
-                    type="button"
-                    className={`nav-btn ${role === 'admin' ? 'primary' : ''}`}
-                    onClick={() => setRole('admin')}
-                    style={{ justifyContent: 'center', padding: '10px' }}
-                  >
-                    <ShieldCheck size={16} /> Administrator
-                  </button>
-                </div>
-              </div>
-            </>
+            </div>
           )}
 
           <div className="form-group">
-            <label className="form-label">Campus Email Address</label>
-            <div style={{ position: 'relative' }}>
+            <label className="form-label text-xs">
+              {role === 'admin' ? 'Admin Email' : 'Campus Email Address'}
+            </label>
+            <div className="relative">
               <input
                 type="email"
                 required
                 className="form-input"
-                placeholder="name@apex.edu"
+                placeholder={role === 'admin' ? 'admin@apex.edu' : 'student@apex.edu'}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 style={{ paddingLeft: '38px' }}
               />
-              <Mail size={16} style={{ position: 'absolute', left: '12px', top: '12px', color: '#64748b' }} />
+              <Mail size={16} className="absolute left-3 top-3 text-slate-400" />
             </div>
           </div>
 
           <div className="form-group">
-            <label className="form-label">Password</label>
-            <div style={{ position: 'relative' }}>
+            <div className="flex items-center justify-between">
+              <label className="form-label text-xs">Password</label>
+              {role === 'admin' && (
+                <span className="text-[11px] text-slate-400 font-mono">Default: Admin@123456</span>
+              )}
+            </div>
+            <div className="relative">
               <input
                 type="password"
                 required
@@ -173,51 +218,51 @@ export function AuthModal({ isOpen, onClose }) {
                 onChange={(e) => setPassword(e.target.value)}
                 style={{ paddingLeft: '38px' }}
               />
-              <Lock size={16} style={{ position: 'absolute', left: '12px', top: '12px', color: '#64748b' }} />
+              <Lock size={16} className="absolute left-3 top-3 text-slate-400" />
             </div>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="btn-new-chat"
-            style={{ width: '100%', margin: '20px 0 12px', padding: '12px' }}
+            className={`w-full mt-4 py-3 rounded-xl font-bold text-sm text-white shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 ${
+              role === 'admin'
+                ? 'bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-indigo-500/20'
+                : 'bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 shadow-cyan-500/20'
+            }`}
           >
-            {loading ? 'Authenticating...' : (tab === 'login' ? 'Sign In' : 'Create Account')}
+            {loading ? 'Authenticating...' : (tab === 'login' ? `Sign In to ${role === 'admin' ? 'Admin Portal' : 'Student Portal'}` : 'Create Account & Launch')}
+            {!loading && <ArrowRight size={16} />}
           </button>
-
-          {/* Quick 1-Click Demo Credentials Pill */}
-          <div style={{
-            marginTop: '16px',
-            paddingTop: '14px',
-            borderTop: '1px solid rgba(148, 163, 184, 0.12)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '8px'
-          }}>
-            <span style={{ fontSize: '0.74rem', color: '#94a3b8', textAlign: 'center', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              ⚡ 1-Click Demo Logins
-            </span>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-              <button
-                type="button"
-                className="nav-btn"
-                onClick={() => handleQuickDemo('admin')}
-                style={{ fontSize: '0.78rem', justifyContent: 'center' }}
-              >
-                <ShieldCheck size={14} color="#f59e0b" /> Fill Admin
-              </button>
-              <button
-                type="button"
-                className="nav-btn"
-                onClick={() => handleQuickDemo('student')}
-                style={{ fontSize: '0.78rem', justifyContent: 'center' }}
-              >
-                <Sparkles size={14} color="#38bdf8" /> Fill Student
-              </button>
-            </div>
-          </div>
         </form>
+
+        {/* 1-Click Quick Demo Pill */}
+        <div className="mt-5 pt-4 border-t border-white/[0.08]">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              ⚡ Quick 1-Click Autofill
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              className="py-2 px-3 rounded-lg text-xs font-medium text-slate-300 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 flex items-center justify-center gap-1.5 transition-all"
+              onClick={() => handleQuickDemo('student')}
+            >
+              <Sparkles size={14} className="text-cyan-400" />
+              <span>Fill Student Demo</span>
+            </button>
+            <button
+              type="button"
+              className="py-2 px-3 rounded-lg text-xs font-medium text-slate-300 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 flex items-center justify-center gap-1.5 transition-all"
+              onClick={() => handleQuickDemo('admin')}
+            >
+              <ShieldCheck size={14} className="text-indigo-400" />
+              <span>Fill Admin Demo</span>
+            </button>
+          </div>
+        </div>
+
       </div>
     </div>
   );

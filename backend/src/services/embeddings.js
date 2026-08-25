@@ -1,4 +1,4 @@
-﻿import { config } from '../config/env.js';
+import { config } from '../config/env.js';
 
 /**
  * Multi-Provider Embedding Generator
@@ -94,12 +94,14 @@ export async function generateEmbedding(text) {
   // Try Google Gemini Embedding API if key provided
   if (apiKey && (!apiKey.startsWith('sk-') || config.llmProvider === 'gemini')) {
     try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent?key=${apiKey}`;
+      const embModel = config.embeddingModel || 'gemini-embedding-001';
+      const cleanModel = embModel.replace(/^models\//, '');
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${cleanModel}:embedContent?key=${apiKey}`;
       const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'models/text-embedding-004',
+          model: `models/${cleanModel}`,
           content: { parts: [{ text: text.slice(0, 8000) }] }
         })
       });

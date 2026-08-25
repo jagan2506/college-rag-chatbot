@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useChat } from '../../context/ChatContext';
 import { Plus, MessageSquare, Trash2, GraduationCap, ShieldCheck, Sparkles, BookOpen } from 'lucide-react';

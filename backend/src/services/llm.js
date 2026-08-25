@@ -1,4 +1,4 @@
-﻿import { config } from '../config/env.js';
+import { config } from '../config/env.js';
 
 const SYSTEM_PROMPT = `You are the official AI Campus Assistant for Apex Institute of Technology. Your job is to answer student questions accurately, politely, and strictly based ONLY on the provided college document excerpts.
 

@@ -1,4 +1,4 @@
-﻿import express from 'express';
+import express from 'express';
 import { db } from '../config/db.js';
 import { authenticateToken } from '../middleware/auth.js';
 import { retrieveRelevantContext } from '../services/retrieval.js';

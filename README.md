@@ -1,4 +1,4 @@
-﻿# 🎓 Apex AI — RAG-Based College Campus Chatbot
+# 🎓 Apex AI — RAG-Based College Campus Chatbot
 
 An enterprise-grade, full-stack **Retrieval-Augmented Generation (RAG)** chatbot designed for colleges and universities. The assistant answers student queries with verified inline document citations and handles out-of-domain questions with strict fallback safeguards, while empowering administrators with comprehensive document lifecycle management.
 

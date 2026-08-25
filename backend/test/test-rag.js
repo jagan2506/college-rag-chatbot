@@ -1,4 +1,4 @@
-﻿async function runTests() {
+async function runTests() {
   const BASE_URL = 'http://localhost:5000/api';
   console.log('--- 🧪 STARTING E2E BACKEND & RAG TESTS ---');
 

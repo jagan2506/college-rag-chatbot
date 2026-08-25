@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { BookOpen, ChevronDown, ChevronUp, FileText, CheckCircle2, Bookmark } from 'lucide-react';
 
 export function SourceCitation({ sources }) {
